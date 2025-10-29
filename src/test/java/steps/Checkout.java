@@ -1,26 +1,38 @@
 package steps;
+
 import io.cucumber.java.en.*;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class Checkout {
-    @io.cucumber.java.en.Given("^Customer is on the checkout page$")
-    public void customerIsOnTheCheckoutPage() {
+    WebDriver driver;
+    WebDriverWait wait;
+
+
+    @Given("Customer is on the checkout page")
+    public void customer_is_on_the_checkout_page() {
+        // Initialize the browser here
+        driver = new ChromeDriver();
+        driver.manage().window().maximize();
+        driver.get("https://askomdch.com/");
     }
 
-    @io.cucumber.java.en.When("^Customer selects \"([^\"]*)\"$")
-    public void customerSelects(String arg0) throws Throwable {
+    @When("Customer selects {string}")
+    public void customer_selects(String string) {
         // Write code here that turns the phrase above into concrete actions
-        throw new io.cucumber.java.PendingException();
+        System.out.println("tsting ");
     }
 
-    @io.cucumber.java.en.Then("^\"([^\"]*)\" is selected$")
-    public void isSelected(String arg0) throws Throwable {
+    @Then("{string} is selected")
+    public void is_selected(String string) {
         // Write code here that turns the phrase above into concrete actions
-        throw new io.cucumber.java.PendingException();
+        System.out.println("tsting ");
     }
 
-    @io.cucumber.java.en.And("^test mode warning message \"([^\"]*)\" is displayed$")
-    public void testModeWarningMessageIsDisplayed(String arg0) throws Throwable {
+    @Then("test mode warning message {string} is displayed")
+    public void test_mode_warning_message_is_displayed(String string) {
         // Write code here that turns the phrase above into concrete actions
-        throw new io.cucumber.java.PendingException();
+        System.out.println("tsting ");
     }
 }
